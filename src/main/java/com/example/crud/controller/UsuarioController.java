@@ -33,6 +33,11 @@ public class UsuarioController {
         return usuarioService.listar();
     }
 
+    @GetMapping("/{id}")
+    public Usuario procurarUsuario(Long id){
+        return usuarioService.procurar(id);
+    }
+
     @PutMapping("/{id}")
     public Usuario alterarDados(@PathVariable Long id, @RequestBody Usuario usuario){
         return usuarioService.alterar(usuario, id);
